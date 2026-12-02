@@ -34,7 +34,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts"
-  ],
+, "backend/src/routes/map-points.routests"  ],
   "exclude": [
     "node_modules"
   ]
