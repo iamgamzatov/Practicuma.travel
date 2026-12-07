@@ -4,8 +4,9 @@ import { useState } from 'react';
 
 import { Building2, Mail, MapPinned, MessageSquareText, Phone, UserRound } from 'lucide-react';
 
-import { Button } from '@/components/ui/Button';
 
+import { Button } from '@/components/ui/Button';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 export function PartnerForm() {
   const [form, setForm] = useState({
     company: '',
@@ -17,19 +18,20 @@ export function PartnerForm() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const submit = () => {
-    if (!form.company || !form.name || !form.email || !form.phone || !form.message) {
+  const submit = async() => {
+    if (!form.company.trim() || !form.name.trim() || !form.email.trim().includes('@') || !form.phone.trim() || !form.message.trim()) {
+      
       return;
     }
+    
+    const response = await fetch( `${BASE_URL}/api/partner-requests`, {
+      method: 'POST', 
+      headers: {'Content-Type': 'application/json'}, 
+      body: JSON.stringify(form)
+    })
 
-    const raw = window.localStorage.getItem('practicuma-partner-requests');
-    const requests = raw ? JSON.parse(raw) : [];
-    requests.unshift({
-      ...form,
-      submittedAt: new Date().toISOString()
-    });
-    window.localStorage.setItem('practicuma-partner-requests', JSON.stringify(requests));
-    setSubmitted(true);
+    if (!response.ok) return
+    setSubmitted(true)
   };
 
   return (

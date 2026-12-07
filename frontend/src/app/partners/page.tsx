@@ -1,5 +1,5 @@
 'use client';
-
+import { PartnerForm } from '@/components/partners/PartnerForm';
 import { MessageCircle, Phone, UserRound } from 'lucide-react';
 
 import { useSitePreferences } from '@/components/preferences/SitePreferencesProvider';
@@ -113,6 +113,7 @@ export default function PartnersPage() {
               {content.phoneCta}
             </a>
           </div>
+          <PartnerForm />
         </section>
 
         <aside className="space-y-4">

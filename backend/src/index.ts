@@ -6,6 +6,7 @@ import { toursRouter } from './routes/tours.routes'
 import { mapPointsRouter } from './routes/map-points.routes'
 import { contentRouter } from './routes/content.routes'
 import { partnerRequestsRouter } from './routes/partner-requests.routes'
+
 dotenv.config()
 
 const PORT = process.env.PORT || 4000
@@ -32,7 +33,6 @@ app.use((err: unknown, req: Request, res: Response, _next: NextFunction) =>{
     res.status(500).json({ error: 'Внутренняя ошибка сервера)'} )
 
 })
-
 
 app.listen(PORT, () => {
     console.log(`Успех - http://localhost:${PORT}/api/`)
