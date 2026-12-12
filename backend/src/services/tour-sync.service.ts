@@ -9,13 +9,13 @@ interface RawTour {
     category: 'burning' | 'weekend' | 'kyrgyzstan' | 'trekking' | 'cultural';
     description: string;
     shortDescription: string;
-    price?: number;
+    price?: number | undefined;
     currency: 'KGS' | 'USD';
     duration: string;
-    difficulty?: 'easy' | 'medium' | 'hard';
+    difficulty?: 'easy' | 'medium' | 'hard' | undefined;
     groupSize: { min: number; max: number };
     startDate: string;
-    endDate?: string;
+    endDate?: string | undefined;
     location: string;
     coordinates: { lat: number; lng: number };
     images: string[];
@@ -28,9 +28,9 @@ interface RawTour {
     reviewCount: number;
     isHot: boolean;
     tags: string[];
-    organizerName?: string;
-    organizerPhone?: string;
-    organizerTelegram?: string;
+    organizerName?: string | undefined;
+    organizerPhone?: string | undefined;
+    organizerTelegram?: string | undefined;
 }
 
 interface RawItineraryDay {
@@ -85,47 +85,52 @@ function mapTourToDb(raw: RawTour) {
         guide: JSON.stringify(raw.guide ?? {})
     }
 }
-function safeParsing(raw: string | null): string[] {
-    if (!raw) return []
+function safeParsing<T>(raw: string | null, fallback: T): T {
+    if (!raw) return fallback
     try{
         return JSON.parse(raw)
-    } catch {return []}
+    } catch {return fallback}
 }
 
 
 
-function mapDbToTour(dbTour: Tour) {
+export function mapDbToTour(dbTour: Tour): RawTour {
     return {
-        externalId: dbTour.id,
+        id: dbTour.externalId ?? dbTour.id,
         title: dbTour.title,
         slug: dbTour.slug,
-        category: dbTour.category,
+        category: dbTour.category as RawTour['category'],
         description: dbTour.description,
         shortDescription: dbTour.shortDescription,
-        currency: dbTour.currency?? 'KGS',
-        duration: dbTour.duration,
+        currency: (dbTour.currency?? 'KGS') as RawTour ['currency'],
+        duration: dbTour.duration?? '',
         location: dbTour.location,
-        startDate: dbTour.startDate,
-        price: dbTour.price ?? null,
-        endDate: dbTour.endDate ?? null,
-        difficulty: dbTour.difficulty ?? null,
-        organizerName: dbTour.organizerName ?? null,
-        organizerPhone: dbTour.organizerPhone ?? null,
-        organizerTelegram: dbTour.organizerTelegram ?? null,
+        startDate: dbTour.startDate?? '',
+        price: dbTour.price ?? undefined,
+        endDate: dbTour.endDate ?? undefined,
+        difficulty: (dbTour.difficulty?? undefined) as RawTour ['difficulty'],
+        organizerName: dbTour.organizerName ?? undefined,
+        organizerPhone: dbTour.organizerPhone ?? undefined,
+        organizerTelegram: dbTour.organizerTelegram ?? undefined,
         rating: dbTour.rating ?? 0,
         reviewCount: dbTour.reviewCount ?? 0,
         isHot: dbTour.isHot ?? false,
-        groupMin: dbTour.groupSize?.min ?? 1,
-        groupMax: dbTour.groupSize?.max ?? 10,
-        lat: dbTour.coordinates?.lat ?? null,
-        lng: dbTour.coordinates?.lng ?? null,
-        images: JSON.parse(dbTour.images),
-        tags: JSON.parse(dbTour.tags),
-        includes: JSON.parse(dbTour.includes),
-        excludes: JSON.parse(dbTour.excludes),
-        highlights: JSON.parse(dbTour.highlights),
-        itinerary: JSON.parse(dbTour.itinerary),
-        guide: JSON.parse(dbTour.guide)
+        groupSize: {min: dbTour.groupMin?? 1, max: dbTour.groupMax?? 10},
+        coordinates: {lat: dbTour.lat?? 0, lng: dbTour.lng?? 0},
+        images: safeParsing(dbTour.images, []),
+        tags: safeParsing(dbTour.tags, []),
+        includes: safeParsing(dbTour.includes, []),
+        excludes: safeParsing(dbTour.excludes, []),
+        highlights: safeParsing(dbTour.highlights, []),
+        itinerary: safeParsing(dbTour.itinerary, []),
+        guide: safeParsing(dbTour.guide, {id: '',
+                                        name: '',
+                                        photo: '',
+                                        rating: 0,
+                                        certified: false,
+                                        languages: [],
+                                        bio: '',
+                                        toursCount: 0 })
     }
 }
 
@@ -156,5 +161,17 @@ export async function syncTours(rawTours: RawTour[]) {
 
     }
     return {created: create, updated: update}
+    
+}
+
+export async function getAllTours(): Promise<RawTour[]> {
+    return (await db.orm.Tour.all()).map(mapDbToTour)
+}
+
+export async function getTourBySlug(slug: string): Promise<RawTour | null> {
+    const tour = await db.orm.Tour.whereUnique( {slug} ).first()
+    if (!tour) return null
+    return mapDbToTour(tour)
+
     
 }
