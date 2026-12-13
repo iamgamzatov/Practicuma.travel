@@ -1,6 +1,7 @@
 import dotenv from 'dotenv'
 import cors from 'cors'
 import express, { Request, Response, NextFunction } from 'express'
+import { syncPracticumaTours } from './services/practicuma.service'
 
 import { toursRouter } from './routes/tours.routes'
 import { mapPointsRouter } from './routes/map-points.routes'
@@ -36,4 +37,13 @@ app.use((err: unknown, req: Request, res: Response, _next: NextFunction) =>{
 
 app.listen(PORT, () => {
     console.log(`Успех - http://localhost:${PORT}/api/`)
+    const intervalMs = 5 * 60 * 1000
+    const syncWithPracticuma = async () => {
+        try {
+            const status = await syncPracticumaTours()
+            console.log(status)
+        } catch (err) { console.error('Ошибка фонового обновления:', err)}
+    }
+    syncWithPracticuma()
+    setInterval(syncWithPracticuma, intervalMs)
 })
