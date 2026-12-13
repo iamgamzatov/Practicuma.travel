@@ -1,0 +1,7 @@
+npm install
+npm run dev
+npx prisma contract emit
+npx prisma migration plan --from '@empty' --name init
+npx prisma db migrate
+.env создать в папке backend, скопировав переменные из .env.example, взять ключи у админа
+.env.local создать в папке frontend, скопировав переменные из .env.example, взять ключи у админа

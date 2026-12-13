@@ -1,0 +1,50 @@
+// use prisma-8
+
+model PartnerRequest {
+  id          String  @id @onCreate(uuid())
+  company     String
+  name        String
+  email       String
+  phone       String
+  region      String
+  message     String   
+  submittedAt DateTime @default(now())
+}
+
+model Tour {
+  id                String            @id @onCreate(uuid())
+  externalId        String?           @unique
+  slug              String            @unique
+  title             String
+  category          String
+  description       String
+  shortDescription  String
+  price             Float?
+  currency          String?
+  duration          String?
+  location          String
+  startDate         String?
+  endDate           String?
+  images            String?
+  tags              String
+  includes          String?
+  excludes          String?
+  organizerName     String?
+  organizerPhone    String?
+  organizerTelegram String?
+  difficulty        String?
+  lat               Float?
+  lng               Float?
+  isHot             Boolean            @default(false) 
+  updatedAt         temporal.UpdatedAt  
+  groupMin          Int?
+  groupMax          Int?
+  highlights        String?
+  itinerary         String?
+  guide             String?
+  rating            Float              @default(0) 
+  reviewCount       Int                @default(0)
+  createdAt         DateTime           @default(now()) 
+
+
+}

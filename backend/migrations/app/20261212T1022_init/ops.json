@@ -1,0 +1,106 @@
+[
+  {
+    "id": "table.PartnerRequest",
+    "label": "Create table PartnerRequest",
+    "summary": "Creates table PartnerRequest with required columns",
+    "operationClass": "additive",
+    "target": {
+      "id": "sqlite",
+      "details": {
+        "objectType": "table",
+        "name": "PartnerRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PartnerRequest\" does not exist",
+        "sql": "SELECT COUNT(*) = 0 AS \"result\" FROM \"sqlite_master\" WHERE (\"type\" = ?1 AND \"name\" = ?2)",
+        "params": [
+          "table",
+          "PartnerRequest"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PartnerRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"PartnerRequest\"",
+        "sql": "CREATE TABLE \"PartnerRequest\" (\n  \"company\" TEXT NOT NULL,\n  \"email\" TEXT NOT NULL,\n  \"id\" TEXT NOT NULL,\n  \"message\" TEXT NOT NULL,\n  \"name\" TEXT NOT NULL,\n  \"phone\" TEXT NOT NULL,\n  \"region\" TEXT NOT NULL,\n  \"submittedAt\" TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PartnerRequest\" exists",
+        "sql": "SELECT COUNT(*) > 0 AS \"result\" FROM \"sqlite_master\" WHERE (\"type\" = ?1 AND \"name\" = ?2)",
+        "params": [
+          "table",
+          "PartnerRequest"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PartnerRequest\""
+        }
+      },
+      {
+        "description": "verify table \"PartnerRequest\" has exactly its columns",
+        "sql": "SELECT (SELECT COUNT(*) FROM pragma_table_info('PartnerRequest')) = 8 AND (SELECT COUNT(*) FROM pragma_table_info('PartnerRequest') WHERE (name, LOWER(type), \"notnull\", pk) IN (VALUES ('company', 'text', 1, 0), ('email', 'text', 1, 0), ('id', 'text', 1, 1), ('message', 'text', 1, 0), ('name', 'text', 1, 0), ('phone', 'text', 1, 0), ('region', 'text', 1, 0), ('submittedAt', 'text', 1, 0))) = 8"
+      }
+    ]
+  },
+  {
+    "id": "table.Tour",
+    "label": "Create table Tour",
+    "summary": "Creates table Tour with required columns",
+    "operationClass": "additive",
+    "target": {
+      "id": "sqlite",
+      "details": {
+        "objectType": "table",
+        "name": "Tour"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Tour\" does not exist",
+        "sql": "SELECT COUNT(*) = 0 AS \"result\" FROM \"sqlite_master\" WHERE (\"type\" = ?1 AND \"name\" = ?2)",
+        "params": [
+          "table",
+          "Tour"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Tour\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Tour\"",
+        "sql": "CREATE TABLE \"Tour\" (\n  \"category\" TEXT NOT NULL,\n  \"createdAt\" TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n  \"currency\" TEXT,\n  \"description\" TEXT NOT NULL,\n  \"difficulty\" TEXT,\n  \"duration\" TEXT,\n  \"endDate\" TEXT,\n  \"excludes\" TEXT,\n  \"externalId\" TEXT,\n  \"groupMax\" INTEGER,\n  \"groupMin\" INTEGER,\n  \"guide\" TEXT,\n  \"highlights\" TEXT,\n  \"id\" TEXT NOT NULL,\n  \"images\" TEXT,\n  \"includes\" TEXT,\n  \"isHot\" INTEGER NOT NULL DEFAULT 0,\n  \"itinerary\" TEXT,\n  \"lat\" REAL,\n  \"lng\" REAL,\n  \"location\" TEXT NOT NULL,\n  \"organizerName\" TEXT,\n  \"organizerPhone\" TEXT,\n  \"organizerTelegram\" TEXT,\n  \"price\" REAL,\n  \"rating\" REAL NOT NULL DEFAULT 0,\n  \"reviewCount\" INTEGER NOT NULL DEFAULT 0,\n  \"shortDescription\" TEXT NOT NULL,\n  \"slug\" TEXT NOT NULL,\n  \"startDate\" TEXT,\n  \"tags\" TEXT NOT NULL,\n  \"title\" TEXT NOT NULL,\n  \"updatedAt\" TEXT NOT NULL,\n  PRIMARY KEY (\"id\"),\n  UNIQUE (\"externalId\"),\n  UNIQUE (\"slug\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Tour\" exists",
+        "sql": "SELECT COUNT(*) > 0 AS \"result\" FROM \"sqlite_master\" WHERE (\"type\" = ?1 AND \"name\" = ?2)",
+        "params": [
+          "table",
+          "Tour"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Tour\""
+        }
+      },
+      {
+        "description": "verify table \"Tour\" has exactly its columns",
+        "sql": "SELECT (SELECT COUNT(*) FROM pragma_table_info('Tour')) = 33 AND (SELECT COUNT(*) FROM pragma_table_info('Tour') WHERE (name, LOWER(type), \"notnull\", pk) IN (VALUES ('category', 'text', 1, 0), ('createdAt', 'text', 1, 0), ('currency', 'text', 0, 0), ('description', 'text', 1, 0), ('difficulty', 'text', 0, 0), ('duration', 'text', 0, 0), ('endDate', 'text', 0, 0), ('excludes', 'text', 0, 0), ('externalId', 'text', 0, 0), ('groupMax', 'integer', 0, 0), ('groupMin', 'integer', 0, 0), ('guide', 'text', 0, 0), ('highlights', 'text', 0, 0), ('id', 'text', 1, 1), ('images', 'text', 0, 0), ('includes', 'text', 0, 0), ('isHot', 'integer', 1, 0), ('itinerary', 'text', 0, 0), ('lat', 'real', 0, 0), ('lng', 'real', 0, 0), ('location', 'text', 1, 0), ('organizerName', 'text', 0, 0), ('organizerPhone', 'text', 0, 0), ('organizerTelegram', 'text', 0, 0), ('price', 'real', 0, 0), ('rating', 'real', 1, 0), ('reviewCount', 'integer', 1, 0), ('shortDescription', 'text', 1, 0), ('slug', 'text', 1, 0), ('startDate', 'text', 0, 0), ('tags', 'text', 1, 0), ('title', 'text', 1, 0), ('updatedAt', 'text', 1, 0))) = 33"
+      }
+    ]
+  }
+]
