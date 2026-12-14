@@ -1,5 +1,4 @@
 
-import { tours } from '../data/data';
 import { db } from '../prisma/db'
 
 
