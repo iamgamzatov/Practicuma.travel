@@ -12,7 +12,7 @@ import { Logo } from '@/components/layout/Logo';
 import { PreferenceControls } from '@/components/layout/PreferenceControls';
 import { useSitePreferences } from '@/components/preferences/SitePreferencesProvider';
 import { Button, buttonStyles } from '@/components/ui/Button';
-import { PARTNER_TELEGRAM_URL } from '@/lib/contacts';
+
 import { cn } from '@/lib/utils';
 
 interface MobileMenuProps {
@@ -102,15 +102,13 @@ export function MobileMenu({ open, setOpen, links }: MobileMenuProps) {
                   >
                     {t('nav.login')}
                   </button>
-                  <a
-                    href={PARTNER_TELEGRAM_URL}
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    href="/partners"
                     className={buttonStyles({ variant: 'primary', size: 'lg', fullWidth: true })}
                     onClick={() => setOpen(false)}
                   >
                     {t('nav.partner')}
-                  </a>
+                  </Link>
                 </>
               )}
             </div>
