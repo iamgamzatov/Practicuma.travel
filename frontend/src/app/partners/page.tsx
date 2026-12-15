@@ -78,6 +78,7 @@ export default function PartnersPage() {
       <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
 
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="space-y-8">
         <section className="rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-card dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">{content.connectTitle}</h2>
           <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">{content.connectText}</p>
@@ -113,8 +114,10 @@ export default function PartnersPage() {
               {content.phoneCta}
             </a>
           </div>
-          <PartnerForm />
+          
         </section>
+        <PartnerForm />
+        </div>
 
         <aside className="space-y-4">
           <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900">
