@@ -107,7 +107,7 @@ export function mapDbToTour(dbTour: Tour): RawTour {
         duration: dbTour.duration?? '',
         location: dbTour.location,
         startDate: dbTour.startDate?? '',
-        price: dbTour.price ?? 0,
+        price: dbTour.price ?? undefined,
         endDate: dbTour.endDate ?? dbTour.startDate?? '',
         difficulty: (dbTour.difficulty || 'medium') as RawTour ['difficulty'],
         organizerName: dbTour.organizerName ?? undefined,

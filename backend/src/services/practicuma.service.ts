@@ -18,6 +18,17 @@ interface PracticumaTour {
     organizer: {phone: string; name: string; telegram: string | null; whatsapp: string | null; avatar: string}
 }
 
+function htmlToText(html?: string | null) {
+    if (!html) return ''
+    const text = html.replace(/<\/(div|p|li)>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').replace(/\n{3,}/g, '\n\n').trim()
+    return text
+}
+
+
+
+
+
+
 
 
 
@@ -27,8 +38,8 @@ export function mapPracticumaTourToDb(raw: PracticumaTour) {
     slug: `practicuma-${raw.external_id}`,
     category: 'kyrgyzstan',
     title: raw.title || 'Тур без названия',
-    description: raw.description,
-    shortDescription: raw.short_description,
+    description: htmlToText(raw.description),
+    shortDescription: htmlToText(raw.short_description),
     price: raw.price ?? null,
     currency: raw.currency?? 'KGS',
     startDate: raw.start_date,
