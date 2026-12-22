@@ -1,4 +1,4 @@
-import dotenv from 'dotenv'
+import "dotenv/config"
 import cors from 'cors'
 import express, { Request, Response, NextFunction } from 'express'
 import { syncPracticumaTours } from './services/practicuma.service'
@@ -8,7 +8,7 @@ import { mapPointsRouter } from './routes/map-points.routes'
 import { contentRouter } from './routes/content.routes'
 import { partnerRequestsRouter } from './routes/partner-requests.routes'
 
-dotenv.config()
+
 
 const PORT = process.env.PORT || 4000
 const app = express()
@@ -27,17 +27,17 @@ app.use((req: Request, res: Response) => {
     res.json( {error: 'Маршрут не найден'} )
 })
 app.use((err: unknown, req: Request, res: Response, _next: NextFunction) =>{
-    if (err instanceof SyntaxError ) {
+    if (err instanceof SyntaxError){
         return res.status(400).json( { error: 'переданы некорректные данные' })
     }
     console.error('что-то не так', err)
-    res.status(500).json({ error: 'Внутренняя ошибка сервера)'} )
+    res.status(500).json({ error: 'Внутренняя ошибка сервера'} )
 
 })
 
 app.listen(PORT, () => {
     console.log(`Успех - http://localhost:${PORT}/api/`)
-    const intervalMs = 5 * 60 * 1000
+    const intervalMs = 50 * 60 * 1000
     const syncWithPracticuma = async () => {
         try {
             const status = await syncPracticumaTours()

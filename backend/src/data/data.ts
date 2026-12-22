@@ -1,7 +1,5 @@
 import type { ContentItem, Guide, MapPointRecord, Tour } from './types';
-
-export const guides: Guide[] = [
-  {
+const guideAida: Guide = {
     id: 'guide-aida',
     name: 'Аида Турдубекова',
     photo: 'https://i.pravatar.cc/100?img=11',
@@ -10,8 +8,8 @@ export const guides: Guide[] = [
     languages: ['Русский', 'Кыргызский', 'English'],
     bio: 'Организует семейные и культурные маршруты по северу Кыргызстана, умеет превращать сложную логистику в спокойное путешествие.',
     toursCount: 48
-  },
-  {
+  }
+const guideBekzat: Guide = {
     id: 'guide-bekzat',
     name: 'Бекзат Сатыбалдиев',
     photo: 'https://i.pravatar.cc/100?img=12',
@@ -20,7 +18,8 @@ export const guides: Guide[] = [
     languages: ['Русский', 'English', 'Deutsch'],
     bio: 'Горный гид с акцентом на альпинизм и высотные треки. Ведет группы к базовым лагерям и удаленным долинам.',
     toursCount: 61
-  },
+}
+const guideElina: Guide = 
   {
     id: 'guide-elina',
     name: 'Элина Джумабек',
@@ -30,8 +29,9 @@ export const guides: Guide[] = [
     languages: ['Русский', 'English'],
     bio: 'Специализируется на маршрутном контенте и storytelling-турах: озера, каньоны, локальная гастрономия и ремесла.',
     toursCount: 37
-  },
-  {
+  }
+
+const guideNurlan: Guide = {
     id: 'guide-nurlan',
     name: 'Нурлан Абдраимов',
     photo: 'https://i.pravatar.cc/100?img=15',
@@ -40,8 +40,9 @@ export const guides: Guide[] = [
     languages: ['Русский', 'Кыргызский', 'Türkçe'],
     bio: 'Южное направление, исторические города и маршруты по следам Шелкового пути. Хорошо работает с mixed-группами.',
     toursCount: 54
-  },
-  {
+  }
+
+const guideAyperi: Guide = {
     id: 'guide-ayperi',
     name: 'Айпери Маматова',
     photo: 'https://i.pravatar.cc/100?img=25',
@@ -51,6 +52,16 @@ export const guides: Guide[] = [
     bio: 'Проводник по кочевой культуре и устойчивому туризму. Ведет камерные выезды в юртовые лагеря и деревни.',
     toursCount: 42
   }
+
+export const guides: Guide[] = [
+  guideAida,
+  guideBekzat,
+  guideElina,
+  guideNurlan,
+  guideAyperi,
+
+
+  
 ];
 
 const imageSet = (seed: string) => [
@@ -152,7 +163,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.57, lng: 74.5 },
     seed: 'beshalchaluu-zelenkova',
     highlights: ['Траверс двух вершин', 'Панорамные точки над Ала-Арчой', 'Тренировочный формат для сильной группы'],
-    guide: guides[1],
+    guide: guideBekzat,
     rating: 4.8,
     reviewCount: 66,
     tags: ['треккинг', 'пики', 'ала-арча', 'сложный'],
@@ -173,7 +184,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.79, lng: 75.2 },
     seed: 'kok-moynok-lake',
     highlights: ['Озеро в горной долине', 'Поход одним днём', 'Небольшая группа'],
-    guide: guides[2],
+    guide: guideElina,
     rating: 4.7,
     reviewCount: 30,
     tags: ['озеро', 'кок-мойнок', 'поход', 'один день'],
@@ -194,7 +205,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.49, lng: 74.5 },
     seed: 'racek-knowledge-lake',
     highlights: ['Хижина Рацека', 'Озеро Знаний', 'Высокогорный однодневный трек'],
-    guide: guides[1],
+    guide: guideBekzat,
     rating: 4.8,
     reviewCount: 42,
     tags: ['ала-арча', 'рацека', 'озеро', 'сложный'],
@@ -215,7 +226,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.18, lng: 77.58 },
     seed: 'barskoon-skazka-south-shore',
     highlights: ['Южный берег Иссык-Куля', 'Ущелье Барскоон', 'Каньон Сказка'],
-    guide: guides[2],
+    guide: guideElina,
     rating: 4.8,
     reviewCount: 105,
     tags: ['исссык-куль', 'барскоон', 'сказка', 'легкий'],
@@ -236,7 +247,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.49, lng: 74.51 },
     seed: 'racek-glacier-teacher',
     highlights: ['Ледник Рацека', 'Озеро Учитель', 'Высотный спортивный формат'],
-    guide: guides[1],
+    guide: guideBekzat,
     rating: 4.8,
     reviewCount: 60,
     tags: ['ледник', 'ала-арча', 'озеро учитель', 'сложный'],
@@ -257,7 +268,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.76, lng: 75.17 },
     seed: 'kol-tor-day',
     highlights: ['Озеро Кол-Тор', 'Бирюзовая вода', 'Популярный однодневный формат'],
-    guide: guides[0],
+    guide: guideAida,
     rating: 4.7,
     reviewCount: 33,
     tags: ['кол-тор', 'озеро', 'поход', 'один день'],
@@ -278,7 +289,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.23, lng: 77.7 },
     seed: 'aksai-canyons-south-issyk',
     highlights: ['Каньоны Ак-Сай', 'Пейзажи южного берега', 'Лёгкий маршрут'],
-    guide: guides[2],
+    guide: guideElina,
     rating: 4.7,
     reviewCount: 84,
     tags: ['ак-сай', 'каньоны', 'иссык-куль', 'легкий'],
@@ -299,7 +310,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.67, lng: 76.94 },
     seed: 'kok-moynok-ship-hot-springs',
     highlights: ['Теплоход на Иссык-Куле', 'Каньоны Кок-Мойнок', 'Горячие источники'],
-    guide: guides[0],
+    guide: guideAida,
     rating: 4.8,
     reviewCount: 66,
     tags: ['комбо', 'иссык-куль', 'источники', 'кок-мойнок'],
@@ -320,7 +331,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.69, lng: 76.96 },
     seed: 'kok-moynok-hot-springs-combo',
     highlights: ['Көк-Мойнок', 'Иссык-Куль', 'Отдых в горячих источниках'],
-    guide: guides[0],
+    guide: guideAida,
     rating: 4.7,
     reviewCount: 33,
     tags: ['көк-мойнок', 'комбо', 'иссык-куль', 'источники'],
@@ -341,7 +352,7 @@ const importedPracticumaTours: Tour[] = [
     coordinates: { lat: 42.75, lng: 75.16 },
     seed: 'kol-tor-medium',
     highlights: ['Средняя сложность', 'Тропа через ущелье', 'Финал у озера Кол-Тор'],
-    guide: guides[1],
+    guide: guideBekzat,
     rating: 4.8,
     reviewCount: 51,
     tags: ['кол-тор', 'средний', 'трек', 'кегеты'],
@@ -386,7 +397,7 @@ const coreTours: Tour[] = [
         activities: ['Завтрак', 'Чолпон-Ата', 'Пляж', 'Возвращение в Бишкек']
       }
     ],
-    guide: guides[0],
+    guide: guideAida,
     rating: 4.8,
     reviewCount: 126,
     isHot: true,
@@ -434,7 +445,7 @@ const coreTours: Tour[] = [
         activities: ['Завтрак', 'Спуск', 'Трансфер', 'Финал тура']
       }
     ],
-    guide: guides[2],
+    guide: guideElina,
     rating: 4.7,
     reviewCount: 74,
     isHot: false,
@@ -506,7 +517,7 @@ const coreTours: Tour[] = [
         activities: ['Исторический центр', 'Сулайман-Тоо', 'Завершение']
       }
     ],
-    guide: guides[3],
+    guide: guideNurlan,
     rating: 4.9,
     reviewCount: 58,
     isHot: false,
@@ -584,7 +595,7 @@ const coreTours: Tour[] = [
         activities: ['Ош', 'Разбор маршрута', 'Вылет']
       }
     ],
-    guide: guides[1],
+    guide: guideBekzat,
     rating: 4.9,
     reviewCount: 31,
     isHot: false,
@@ -626,7 +637,7 @@ const coreTours: Tour[] = [
         activities: ['Чай в юрте', 'Мастер-класс', 'Фото-сессия', 'Возвращение']
       }
     ],
-    guide: guides[4],
+    guide: guideAyperi,
     rating: 4.8,
     reviewCount: 88,
     isHot: false,
@@ -668,7 +679,7 @@ const coreTours: Tour[] = [
         activities: ['Ущелье Барскоон', 'Водопады', 'Возвращение']
       }
     ],
-    guide: guides[2],
+    guide: guideElina,
     rating: 4.6,
     reviewCount: 63,
     isHot: false,
@@ -710,7 +721,7 @@ const coreTours: Tour[] = [
         activities: ['Смотровые площадки', 'Кофе-стоп', 'Обратный путь']
       }
     ],
-    guide: guides[0],
+    guide: guideAida,
     rating: 4.7,
     reviewCount: 54,
     isHot: true,
@@ -746,7 +757,7 @@ const coreTours: Tour[] = [
         activities: ['Сбор группы', 'Трек', 'Пикник', 'Возвращение']
       }
     ],
-    guide: guides[1],
+    guide: guideBekzat,
     rating: 4.8,
     reviewCount: 142,
     isHot: false,
@@ -794,7 +805,7 @@ const coreTours: Tour[] = [
         activities: ['Мастерские', 'Свободное время', 'Финал']
       }
     ],
-    guide: guides[3],
+    guide: guideNurlan,
     rating: 4.7,
     reviewCount: 49,
     isHot: false,
@@ -842,7 +853,7 @@ const coreTours: Tour[] = [
         activities: ['Завтрак', 'Сборы', 'Возвращение']
       }
     ],
-    guide: guides[4],
+    guide: guideAyperi,
     rating: 4.9,
     reviewCount: 96,
     isHot: false,
@@ -878,7 +889,7 @@ const coreTours: Tour[] = [
         activities: ['Сбор группы', 'Дорога', 'Фотостопы', 'Возвращение']
       }
     ],
-    guide: guides[0],
+    guide: guideAida,
     rating: 4.5,
     reviewCount: 39,
     isHot: true,
@@ -926,7 +937,7 @@ const coreTours: Tour[] = [
         activities: ['Завтрак', 'Возвращение', 'Финал тура']
       }
     ],
-    guide: guides[3],
+    guide: guideNurlan,
     rating: 4.8,
     reviewCount: 67,
     isHot: false,

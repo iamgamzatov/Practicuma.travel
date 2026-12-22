@@ -16,7 +16,7 @@ partnerRequestsRouter.post('/', async (req, res) => {
         return res.status(400).json({ error: 'Заполните все обязательные поля корректно'})
     }
     try {
-        const newRequest = await db.orm.PartnerRequest.create({ company, name, email, phone, region, message })
+        const newRequest = await db.orm.public.PartnerRequest.create({ company, name, email, phone, region, message })
         res.status(201).json(newRequest)
     } catch (error) {
         console.error('Ошибка при создании в базу данных!', error)
@@ -26,7 +26,7 @@ partnerRequestsRouter.post('/', async (req, res) => {
 
 partnerRequestsRouter.get('/', async (req, res) => {
     try {
-        const resultsRequest = await db.orm.PartnerRequest
+        const resultsRequest = await db.orm.public.PartnerRequest
             .orderBy((t) => t.submittedAt.desc())
             .all()
         res.status(200).json(resultsRequest)

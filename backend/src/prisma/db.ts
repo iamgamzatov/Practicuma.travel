@@ -1,12 +1,17 @@
 import 'dotenv/config';
-import sqlite from '@prisma/orm-sqlite/runtime';
-import { contractFromJson } from '@prisma/orm-sqlite/static';
+import 'temporal-polyfill/full/global'
+import postgres from '@prisma/orm-postgres/runtime';
+import { contractFromJson } from '@prisma/orm-postgres/static';
 import type { Contract } from './contract.d.js';
-import contractJson from './contract.json' with { type: 'json' };
+import contractJson from './contract.json';
+
+
 
 export const contract = contractFromJson<Contract>(contractJson);
 
-export const db = sqlite({
+const databaseUrl = process.env['DATABASE_URL']
+if (!databaseUrl) throw new Error('Переменная DATABASE_URL пуста!')
+export const db = postgres({  
   contract,
-  path: process.env['DATABASE_URL']!,
+  url: databaseUrl,
 });

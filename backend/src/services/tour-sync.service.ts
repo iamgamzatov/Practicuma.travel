@@ -1,6 +1,6 @@
 import { db } from '../prisma/db'
 import type { Models } from '../prisma/contract'
-type Tour = Models.Tour
+type Tour = Models.public_Tour
 
 interface RawTour {
     id: string;
@@ -146,15 +146,15 @@ export async function syncTours(rawTours: RawTour[]) {
     for (const rawTour of rawTours) {
         try {
             const tourData = mapTourToDb(rawTour)
-            const tour = await db.orm.Tour.whereUnique( {externalId: rawTour.id} ).first()
+            const tour = await db.orm.public.Tour.whereUnique( {externalId: rawTour.id} ).first()
             if (tour) {
                  
-                await db.orm.Tour.whereUnique( {id: tour.id} ).update(tourData)
+                await db.orm.public.Tour.whereUnique( {id: tour.id} ).update(tourData)
                 update += 1
             }
             else {
                 
-                await db.orm.Tour.create(tourData)
+                await db.orm.public.Tour.create(tourData)
                 create += 1
             }
         } catch (error) {
@@ -167,11 +167,11 @@ export async function syncTours(rawTours: RawTour[]) {
 }
 
 export async function getAllTours(): Promise<RawTour[]> {
-    return (await db.orm.Tour.all()).map(mapDbToTour)
+    return (await db.orm.public.Tour.all()).map(mapDbToTour)
 }
 
 export async function getTourBySlug(slug: string): Promise<RawTour | null> {
-    const tour = await db.orm.Tour.whereUnique( {slug} ).first()
+    const tour = await db.orm.public.Tour.whereUnique( {slug} ).first()
     if (!tour) return null
     return mapDbToTour(tour)
 

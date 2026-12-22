@@ -1,0 +1,213 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.PartnerRequest",
+    "label": "Create table \"PartnerRequest\"",
+    "summary": "Creates table \"PartnerRequest\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "PartnerRequest"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PartnerRequest\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PartnerRequest\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PartnerRequest\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"PartnerRequest\"",
+        "sql": "CREATE TABLE \"public\".\"PartnerRequest\" (\n  \"company\" text NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"message\" text NOT NULL,\n  \"name\" text NOT NULL,\n  \"phone\" text NOT NULL,\n  \"region\" text NOT NULL,\n  \"submittedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PartnerRequest\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"PartnerRequest\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PartnerRequest\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Tour",
+    "label": "Create table \"Tour\"",
+    "summary": "Creates table \"Tour\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Tour"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Tour\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Tour\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Tour\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Tour\"",
+        "sql": "CREATE TABLE \"public\".\"Tour\" (\n  \"category\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"currency\" text,\n  \"description\" text NOT NULL,\n  \"difficulty\" text,\n  \"duration\" text,\n  \"endDate\" text,\n  \"excludes\" text,\n  \"externalId\" text,\n  \"groupMax\" int4,\n  \"groupMin\" int4,\n  \"guide\" text,\n  \"highlights\" text,\n  \"id\" text NOT NULL,\n  \"images\" text,\n  \"includes\" text,\n  \"isHot\" bool DEFAULT false NOT NULL,\n  \"itinerary\" text,\n  \"lat\" float8,\n  \"lng\" float8,\n  \"location\" text NOT NULL,\n  \"organizerName\" text,\n  \"organizerPhone\" text,\n  \"organizerTelegram\" text,\n  \"price\" float8,\n  \"rating\" float8 DEFAULT 0 NOT NULL,\n  \"reviewCount\" int4 DEFAULT 0 NOT NULL,\n  \"shortDescription\" text NOT NULL,\n  \"slug\" text NOT NULL,\n  \"startDate\" text,\n  \"tags\" text NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Tour\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Tour\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Tour\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.Tour.Tour_externalId_key",
+    "label": "Add unique constraint on \"Tour\" (externalId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Tour_externalId_key",
+        "table": "Tour"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Tour_externalId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Tour_externalId_key",
+          "public",
+          "\"public\".\"Tour\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Tour_externalId_key\" on \"Tour\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Tour_externalId_key\"",
+        "sql": "ALTER TABLE \"public\".\"Tour\" ADD CONSTRAINT \"Tour_externalId_key\" UNIQUE (\"externalId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Tour_externalId_key\" exists on (externalId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Tour_externalId_key",
+          "public",
+          "\"public\".\"Tour\"",
+          "u",
+          "[\"externalId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Tour.Tour_slug_key",
+    "label": "Add unique constraint on \"Tour\" (slug)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Tour_slug_key",
+        "table": "Tour"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Tour_slug_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Tour_slug_key",
+          "public",
+          "\"public\".\"Tour\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Tour_slug_key\" on \"Tour\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Tour_slug_key\"",
+        "sql": "ALTER TABLE \"public\".\"Tour\" ADD CONSTRAINT \"Tour_slug_key\" UNIQUE (\"slug\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Tour_slug_key\" exists on (slug)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Tour_slug_key",
+          "public",
+          "\"public\".\"Tour\"",
+          "u",
+          "[\"slug\"]"
+        ]
+      }
+    ]
+  }
+]
