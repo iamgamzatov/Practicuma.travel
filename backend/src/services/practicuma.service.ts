@@ -95,12 +95,19 @@ export async function syncPracticumaTours() {
     try {
         let created = 0
         let updated = 0
-        const key = process.env.PRACTICUMA_API_KEY
+        const key = (process.env.PRACTICUMA_API_KEY)?.trim()
         if (!key) throw new Error('Нужно ввести ключ в заголовок, посмотри в .env')
         const res = await fetch('https://www.practicuma.online/api/v1/tours', {
             headers: { 'X-Api-Key': key, 'Accept': 'application/json' }
         })
-        if (!res.ok) throw new Error(`Внешний сервер вернул статус ${res.status}`)
+        if (!res.ok) {
+            const label = res.headers.get('content-type')
+            console.error(label, (await res.text()).slice(0, 300))
+            
+            
+            
+            throw new Error(`Внешний сервер вернул статус ${res.status}`)
+        }
         const text = await res.text()
         let parse: unknown
         try {
