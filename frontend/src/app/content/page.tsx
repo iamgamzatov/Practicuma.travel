@@ -1,12 +1,11 @@
-import { ContentGrid } from '@/components/content/ContentGrid';
-import { contentItems } from '@/lib/data';
+import { Suspense } from "react";
+import { ContentClient } from "./ContentClient";
 
-export default function ContentPage({
-  searchParams
-}: {
-  searchParams: { type?: 'video' | 'blog' | 'ai-route' };
-}) {
-  const initialType = searchParams.type ?? 'all';
+export default function ContentPage() {
+  return (
+    <Suspense fallback={<span>Wait...</span>} >
+      <ContentClient />
+    </Suspense>
+  )
 
-  return <ContentGrid items={contentItems} initialType={initialType} />;
 }
